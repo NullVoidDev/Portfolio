@@ -1,0 +1,46 @@
+version: 2
+
+application:
+  name: nullvoiddev-portfolio
+  version: 1.0.0
+  type: website
+  engine: node@18
+  start: npm start
+  port: 8080
+  memory: 256M
+
+build:
+  install: npm ci --omit=dev
+  scripts:
+    - npm run build 2>/dev/null || true
+
+health:
+  path: /
+  interval: 30s
+  timeout: 10s
+  retries: 3
+
+domains:
+  - nullvoiddev.squarecloud.app
+
+storage:
+  persistent: false
+
+network:
+  port: 8080
+  internal: false
+
+volumes: []
+
+autoscaling:
+  min: 1
+  max: 3
+  cpu: 70
+
+logs:
+  maxSize: 100MB
+  maxFiles: 10
+
+env:
+  NODE_ENV: production
+  PORT: "8080"

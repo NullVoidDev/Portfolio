@@ -1,0 +1,19 @@
+{
+  "name": "nullvoiddev-portfolio",
+  "version": "1.0.0",
+  "description": "Portfólio de João Victor Soares (NullVoidDev) - Engenharia de software crua e eficiente",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -l 8080 -s",
+    "dev": "npx serve . -l 3000 -s"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["portfolio", "portfolio-website", "nullvoiddev", "joao-victor-soares"],
+  "author": "João Victor Soares (NullVoidDev)",
+  "license": "MIT
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>João Victor Soares // NullVoidDev — Construindo no Vazio</title>
+  <meta name="description" content="Landing Page de portfólio de João Victor Soares (NullVoidDev). Engenharia de software crua e eficiente. De bots assíncronos a interfaces escaláveis.">
+  
+  <!-- Fontshare Clash Display & Google Fonts JetBrains Mono -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- CDN Links for GSAP, ScrollTrigger, ScrollMagic & Motion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/plugins/animation.gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
+  
+  <!-- Lucide Icons for UI detailing -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Loading Terminal Preloader -->
+  <div id="loader" class="loader-container">
+    <div class="loader-terminal">
+      <div class="terminal-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">NULLVOID_BOOT_SEQUENCE.SH</span>
+      </div>
+      <div class="terminal-body" id="loader-console">
+        <p class="console-line">> INITIALIZING VOID CORE...</p>
+        <p class="console-line">> FETCHING STACK [GO, PYTHON, JS, SWIFT, RUBY, LINUX]...</p>
+        <p class="console-line">> LOADING CREATIVE ENGINE...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Texture Background & Grid (Managed by scroll-world concepts) -->
+  <div id="scroll-world-bg" class="scroll-world-container">
+    <canvas id="texture-canvas"></canvas>
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Scroll Texture Overlay (Industrial Noise overlay) -->
+  <div class="scroll-texture-overlay"></div>
+
+  <!-- HUD Overlay (System UI elements on screen edges) -->
+  <div class="hud-layer">
+    <!-- Left Panel -->
+    <div class="hud-panel hud-left">
+      <div class="hud-item vertical-text">
+        <span class="accent-dot"></span>
+        <span>SYS.STATUS // ACTIVE // CORE: 0x00</span>
+      </div>
+      <div class="hud-item scroll-coordinates">
+        <div>X: <span id="hud-coord-x">0x000</span></div>
+        <div>Y: <span id="hud-coord-y">0x000</span></div>
+        <div>DEPTH: <span id="hud-coord-depth">-00.0m</span></div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="hud-panel hud-right">
+      <div class="hud-item current-section vertical-text">
+        <span id="hud-section-name">HERO_SECTION</span>
+      </div>
+      <div class="hud-item scroll-bar-container">
+        <div class="scroll-bar-fill" id="hud-scroll-fill"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <div class="hud-footer">
+      <div class="footer-left">
+        <span>LOC: C:\NULL_VOID_DEV</span>
+        <span class="sep">|</span>
+        <span>PORT: 8080</span>
+        <span class="sep">|</span>
+        <span>MEM: 0.12%</span>
+      </div>
+      <div class="footer-right">
+        <span id="terminal-clock">00:00:00 UTC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-bold">NULLVOIDDEV</span><span class="logo-muted"> // 0x00</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-link active"><span>00_</span>INÍCIO</a>
+        <a href="#stack" class="nav-link"><span>01_</span>STACK</a>
+        <a href="#projects" class="nav-link"><span>02_</span>PROJETOS</a>
+        <a href="#contact" class="nav-link"><span>03_</span>CONEXÃO</a>
+      </nav>
+
+      <div class="header-meta">
+        <span class="pulse-indicator"></span>
+        <span class="status-text font-mono">TERMINAL ONLINE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scroll Container -->
+  <main class="content-container">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="section-hero">
+      <!-- 3D Abstract assets (with blend-mode screen applied) -->
+      <img src="img/hero-bg-abstract.jpeg" alt="Hero Background" class="hero-background-art">
+      <img src="img/shape-torus-floating.jpeg" alt="Torus Floating Shape" class="floating-shape shape-torus">
+      <img src="img/shape-cube-floating.jpeg" alt="Cube Floating Shape" class="floating-shape shape-cube">
+      
+      <div class="hero-container asymmetric-grid">
+        <div class="hero-col-left">
+          <div class="system-bracket">
+            <span class="bracket-tag font-mono">[ INIT_PROCESS ]</span>
+            <div class="terminal-log">
+              <span class="log-time font-mono">15:29:35</span>
+              <span class="log-status font-mono green">READY</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-col-right">
+          <!-- Text reveal containers -->
+          <div class="hero-h1-wrapper">
+            <h1 class="hero-title" id="hero-title-reveal">
+              CONSTRUINDO<br>NO VAZIO.
+            </h1>
+          </div>
+          
+          <div class="hero-subtitle-wrapper" id="hero-sub-reveal">
+            <p class="hero-subtitle">
+              // João Victor Soares // NullVoidDev. Engenharia de software crua e eficiente. De bots assíncronos a interfaces escaláveis.
+            </p>
+          </div>
+
+          <div class="hero-cta-wrapper" id="hero-cta-reveal">
+            <a href="#projects" class="action-btn-outline font-mono">
+              <span class="btn-text">EXPLORAR_SISTEMAS</span>
+              <i data-lucide="arrow-down" class="btn-icon"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK SECTION -->
+    <section id="stack" class="section-stack">
+      <div class="stack-container">
+        <div class="section-header asymmetric-grid">
+          <div class="header-col-left">
+            <span class="section-num font-mono">01 //</span>
+          </div>
+          <div class="header-col-right">
+            <h2 class="section-title">STACK_TÉCNICA</h2>
+            <p class="section-desc font-mono">Engenharia estruturada em baixo nível, automação distribuída e sistemas de alto desempenho.</p>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-tag" data-tech="GO">
+            <span class="bracket">[</span>
+            <span class="tech-name">GO</span>
+            <span class="bracket">]</span>
+            <span class="tech-hover-bg"></span>
+          </div>
+          <div class="stack-tag" data-tech="PYTHON">
+            <span class="bracket">[</span>
+            <span class="tech-name">PYTHON</span>
+            <span class="bracket">]</span>
+            <span class="tech-hover-bg"></span>
+          </div>
+          <div class="stack-tag" data-tech="JAVASCRIPT">
+            <span class="bracket">[</span>
+            <span class="tech-name">JAVASCRIPT</span>
+            <span class="bracket">]</span>
+            <span class="tech-hover-bg"></span>
+          </div>
+          <div class="stack-tag" data-tech="SWIFT">
+            <span class="bracket">[</span>
+            <span class="tech-name">SWIFT</span>
+            <span class="bracket">]</span>
+            <span class="tech-hover-bg"></span>
+          </div>
+          <div class="stack-tag" data-tech="RUBY">
+            <span class="bracket">[</span>
+            <span class="tech-name">RUBY</span>
+            <span class="bracket">]</span>
+            <span class="tech-hover-bg"></span>
+          </div>
+          <div class="stack-tag" data-tech="LINUX">
+            <span class="bracket">[</span>
+            <span class="tech-name">LINUX</span>
+            <span class="bracket">]</span>
+            <span class="tech-hover-bg"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section-projects">
+      <div class="projects-container">
+        
+        <div class="section-header asymmetric-grid">
+          <div class="header-col-left">
+            <span class="section-num font-mono">02 //</span>
+          </div>
+          <div class="header-col-right">
+            <h2 class="section-title">OPERAÇÕES_ATIVAS</h2>
+            <p class="section-desc font-mono">Projetos estruturados para máxima escalabilidade, refinamento de dados e inteligência computacional.</p>
+          </div>
+        </div>
+
+        <div class="projects-asymmetric-flow">
+          
+          <!-- PROJECT 01: SISMAN-PNR -->
+          <article class="project-card card-left">
+            <div class="project-card-inner">
+              <div class="project-meta font-mono">
+                <span class="project-index">OP_01</span>
+                <span class="project-status-dot green-glow"></span>
+                <span class="project-status">PRODUC // ACTIVE</span>
+              </div>
+              <h3 class="project-title">SISMAN-PNR</h3>
+              <p class="project-subtitle font-mono">// Sistema de Manutenção de Próprios Nacionais Residenciais</p>
+              
+              <div class="project-visual">
+                <!-- Applied mix-blend-mode: screen on dark-bg JPEG image -->
+                <img src="img/sisman_pnr.jpg" alt="SISMAN-PNR Architectural Structure" class="project-blend-image">
+                <div class="grid-scanning"></div>
+              </div>
+
+              <div class="project-details">
+                <p class="project-description">
+                  Desenvolvido para o Comando de Fronteira Jauru e o 66º Batalhão de Infantaria. Digitaliza e gerencia a manutenção habitacional de residências militares (PNR), substituindo processos manuais analógicos por um fluxo digital seguro, auditável e altamente organizado.
+                </p>
+                <div class="project-tags font-mono">
+                  <span>[ TYPESCRIPT ]</span>
+                  <span>[ JAVASCRIPT ]</span>
+                  <span>[ SQL ]</span>
+                </div>
+                <div style="margin-top: 25px;">
+                  <a href="https://github.com/NullVoidDev/SISMAN-PNR" target="_blank" rel="noopener noreferrer" class="action-btn-outline font-mono" style="padding: 10px 20px; font-size: 0.75rem;">
+                    <span>VER_CODIGO</span>
+                    <i data-lucide="external-link" class="btn-icon" style="width: 12px; height: 12px;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: EthiScan -->
+          <article class="project-card card-right">
+            <div class="project-card-inner">
+              <div class="project-meta font-mono">
+                <span class="project-index">OP_02</span>
+                <span class="project-status-dot red-glow"></span>
+                <span class="project-status">SEC // ACTIVE</span>
+              </div>
+              <h3 class="project-title">EthiScan</h3>
+              <p class="project-subtitle font-mono">// Ethical Web Vulnerability Scanner</p>
+              
+              <div class="project-visual">
+                <!-- Applied mix-blend-mode: screen on dark-bg JPEG image -->
+                <img src="img/ethiscan.jpg" alt="EthiScan Security Radar" class="project-blend-image">
+                <div class="grid-scanning"></div>
+              </div>
+
+              <div class="project-details">
+                <p class="project-description">
+                  Scanner de vulnerabilidade web profissional e modular projetado para auditorias de segurança e avaliações éticas. Oferece mecanismos modulares automatizados para identificação rápida de falhas comuns em portas web expostas.
+                </p>
+                <div class="project-tags font-mono">
+                  <span>[ PYTHON ]</span>
+                  <span>[ NETWORK ]</span>
+                  <span>[ LINUX ]</span>
+                </div>
+                <div style="margin-top: 25px;">
+                  <a href="https://github.com/NullVoidDev/ethiscan" target="_blank" rel="noopener noreferrer" class="action-btn-outline font-mono" style="padding: 10px 20px; font-size: 0.75rem;">
+                    <span>VER_CODIGO</span>
+                    <i data-lucide="external-link" class="btn-icon" style="width: 12px; height: 12px;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: fapt -->
+          <article class="project-card card-center">
+            <div class="project-card-inner">
+              <div class="project-meta font-mono">
+                <span class="project-index">OP_03</span>
+                <span class="project-status-dot yellow-glow"></span>
+                <span class="project-status">UTIL // STABLE</span>
+              </div>
+              <h3 class="project-title">fapt</h3>
+              <p class="project-subtitle font-mono">// Fuzzy Apt Suggester</p>
+              
+              <div class="project-visual">
+                <!-- Applied mix-blend-mode: screen on dark-bg JPEG image -->
+                <img src="img/fapt.jpg" alt="fapt Command Line UI" class="project-blend-image">
+                <div class="grid-scanning"></div>
+              </div>
+
+              <div class="project-details">
+                <p class="project-description">
+                  Utilitário de linha de comando de alta velocidade para distribuições Linux baseadas em Debian (Debian, Ubuntu, Pop!_OS). Utiliza algoritmos de busca fuzzy (rapidfuzz) para encontrar os nomes exatos de pacotes APT, com suporte à seleção interativa via teclado e instalação direta.
+                </p>
+                <div class="project-tags font-mono">
+                  <span>[ PYTHON ]</span>
+                  <span>[ CLI ]</span>
+                  <span>[ LINUX ]</span>
+                </div>
+                <div style="margin-top: 25px;">
+                  <a href="https://github.com/NullVoidDev/fapt" target="_blank" rel="noopener noreferrer" class="action-btn-outline font-mono" style="padding: 10px 20px; font-size: 0.75rem;">
+                    <span>VER_CODIGO</span>
+                    <i data-lucide="external-link" class="btn-icon" style="width: 12px; height: 12px;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section-contact">
+      <div class="contact-container">
+        <div class="section-header asymmetric-grid">
+          <div class="header-col-left">
+            <span class="section-num font-mono">03 //</span>
+          </div>
+          <div class="header-col-right">
+            <h2 class="section-title">CONEXÃO_COM_O_VÁCUO</h2>
+            <p class="section-desc font-mono">Estabeleça uma conexão direta com o terminal de desenvolvimento.</p>
+          </div>
+        </div>
+
+        <div class="contact-main">
+          <h3 class="contact-prompt font-mono">INICIAR_CONEXAO //</h3>
+          
+          <div class="contact-links">
+            <!-- Magnetic contact buttons -->
+            <a href="mailto:oficialzerobyte@gmail.com" class="magnetic-btn contact-btn" id="contact-email">
+              <span class="btn-inner font-mono">
+                <i data-lucide="mail"></i>
+                <span>oficialzerobyte@gmail.com</span>
+              </span>
+            </a>
+            
+            <a href="https://github.com/nullvoiddev" target="_blank" rel="noopener noreferrer" class="magnetic-btn contact-btn" id="contact-github">
+              <span class="btn-inner font-mono">
+                <i data-lucide="github"></i>
+                <span>GITHUB // NULLVOIDDEV</span>
+              </span>
+            </a>
+
+            <a href="#" target="_blank" rel="noopener noreferrer" class="magnetic-btn contact-btn" id="contact-linkedin">
+              <span class="btn-inner font-mono">
+                <i data-lucide="linkedin"></i>
+                <span>LINKEDIN // SOARESDev</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="system-footer-details font-mono">
+          <span>SECURE SHELL PROTOCOL</span>
+          <span>© 2026 NULLVOIDDEV. ALL RIGHTS RESERVED.</span>
+          <span>EST. CODES // 0x00000000</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
