@@ -5,14 +5,13 @@ application:
   version: 1.0.0
   type: website
   engine: node@18
+  main: server.js
   start: npm start
   port: 8080
   memory: 256M
 
 build:
-  install: npm ci --omit=dev
-  scripts:
-    - npm run build 2>/dev/null || true
+  install: npm install --omit=dev
 
 health:
   path: /
@@ -29,17 +28,6 @@ storage:
 network:
   port: 8080
   internal: false
-
-volumes: []
-
-autoscaling:
-  min: 1
-  max: 3
-  cpu: 70
-
-logs:
-  maxSize: 100MB
-  maxFiles: 10
 
 env:
   NODE_ENV: production

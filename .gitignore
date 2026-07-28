@@ -5,12 +5,9 @@ node_modules/
 *.log
 npm-debug.log*
 .DS_Store
-*.log
 coverage/
 .dist/
 .squarecloud/
-*.log
-.env*
 !.gitignore
 
 # IDE
@@ -27,16 +24,8 @@ Desktop.ini
 
 # SquareCloud
 .squarecloud/
-squarecloud.app
 *.sqc
 
 # Build
 build/
 dist/
-
-# OS/Editor
-*.swp
-*.swo
-*~
-.DS_Store
-Thumbs.db
